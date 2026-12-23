@@ -1,71 +1,38 @@
+// function to Events
 
-let transactions = [];
+function scrollToEvents(){
+    document.getElementById("event").scrollIntoView({
+        behavior:"smooth"
+    });
+}
 
-let form = document.getElementById("myForm");
+// Select Event
+function registerEvent(eventName){
+    document.getElementById("event").value=eventName;
 
-form.addEventListener("submit", function(event) {
+    document.getElementById("registration").scrollIntoView({
+        behavior:"smooth"
+    });
+}
 
-    event.preventDefault();
+// Registration Form
+document.getElementById("registrationForm").addEventListener("submit",function(e){
+    
+    e.preventDefault();
 
-    let name = document.getElementById("description").value;
-    let amount = Number(document.getElementById("amount").value);
-    let type = document.getElementById("type").value;
+    let name=document.getElementById("name").value;
+    let event=document.getElementById("event").value;
 
-    let transaction = {
-        name: name,
-        amount: amount,
-        type: type
-    };
+    document.getElementById("message").innerHTML="Thank you" + name +"! Your registration for " + event +" is successful.";
 
-    transactions.push(transaction);
-
-    displayData();
-
-    form.reset();
-
+    this.reset();
 });
 
-function displayData() {
+// Contact Form
+document.getElementById("contactForm").addEventListener("submit",function(e){
+    e.preventDefault();
 
-    let list = document.getElementById("list");
+    alert("Thank you ! Your message has been submitted");
 
-    list.innerHTML = "";
-
-    let income = 0;
-    let expense = 0;
-
-    transactions.forEach(function(t, index) {
-
-        let li = document.createElement("li");
-
-        li.innerHTML = t.name + " - ₹" + t.amount +
-        " - " + t.type +
-        " <button onclick='deleteData(" + index + ")'>Delete</button>";
-
-        list.appendChild(li);
-
-        if (t.type == "income") {
-            income = income + t.amount;
-        }
-        else {
-            expense = expense + t.amount;
-        }
-
-    });
-
-    document.getElementById("income").innerText = "₹" + income;
-
-    document.getElementById("expense").innerText = "₹" + expense;
-
-    document.getElementById("balance").innerText =
-        "₹" + (income - expense);
-
-}
-
-function deleteData(index) {
-
-    transactions.splice(index, 1);
-
-    displayData();
-
-}
+    this.reset();
+});
